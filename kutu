@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>CS:GO Tarzı Kutu Açma 🎁</title>
+<style>
+body { font-family: Arial; text-align:center; background:#222; color:white; }
+h1 { margin-top:20px; }
+#case { width:400px; height:100px; margin:50px auto; overflow:hidden; border:2px solid #fff; border-radius:12px; position:relative; }
+#items { display:flex; position:absolute; left:0; transition:left 2s cubic-bezier(0.25, 1, 0.5, 1); }
+.item { width:100px; height:100px; line-height:100px; text-align:center; margin-right:10px; font-size:24px; background:#444; border-radius:8px; }
+button { margin-top:20px; padding:10px 20px; font-size:16px; cursor:pointer; }
+#result { margin-top:20px; font-size:20px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h1>CS:GO Tarzı Kutu Açma 🎁</h1>
+<div id="case">
+  <div id="items"></div>
+</div>
+<button onclick="openCase()">Kutuyu Aç</button>
+<div id="result"></div>
+
+<script>
+const prizes = ["Sticker 🎫","Silah Skin 🔫","Bıçak Skin 🗡️","Cilt 🖌️","Altın Kutu 🟨"];
+const probabilities = [0.5, 0.25, 0.15, 0.08, 0.02]; // olasılıklar
+const itemsDiv = document.getElementById("items");
+const resultDiv = document.getElementById("result");
+
+function getPrize() {
+  const rand = Math.random();
+  let sum = 0;
+  for(let i=0;i<prizes.length;i++){
+    sum += probabilities[i];
+    if(rand < sum) return prizes[i];
+  }
+  return prizes[0];
+}
+
+function openCase() {
+  resultDiv.textContent = "";
+  itemsDiv.innerHTML = "";
+
+  // kutuda kayacak itemleri hazırla
+  const prize = getPrize();
+  let sequence = [];
+  for(let i=0;i<20;i++){
+    sequence.push(prizes[Math.floor(Math.random()*prizes.length)]);
+  }
+  // son item kazanan
+  sequence.push(prize);
+
+  sequence.forEach(p=>{
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = p;
+    itemsDiv.appendChild(div);
+  });
+
+  // animasyonu başlat
+  const totalWidth = 110 * (sequence.length - 3); // her item 100px + 10px margin
+  itemsDiv.style.left = "0px";
+  setTimeout(()=>{
+    itemsDiv.style.left = `-${totalWidth}px`;
+  },50);
+
+  // animasyon bitince sonucu göster
+  setTimeout(()=>{
+    resultDiv.textContent = "Kazandın: " + prize;
+  }, 2100); // transition süresine eşit
+}
+</script>
+
+</body>
+</html>
